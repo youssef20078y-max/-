@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملخص عملي — العائلات النباتية | خضر</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0e18;
+    --card: #13172280;
+    --card2: #1c2035;
+    --border: #272d4a;
+    --text: #e8eaf6;
+    --muted: #7b82aa;
+    --accent: #6c8fff;
+
+    --c1: #1f6b4a;   /* صليبية */
+    --c1l: #0d2e1e;
+    --c1t: #4dd6a0;
+
+    --c2: #7c5c2a;   /* خيمية */
+    --c2l: #321f08;
+    --c2t: #f0b860;
+
+    --c3: #235190;   /* بقولية */
+    --c3l: #0d2044;
+    --c3t: #72b3ff;
+
+    --c4: #6a2480;   /* زنبقية */
+    --c4l: #2a0d36;
+    --c4t: #d67ef5;
+
+    --c5: #8b2626;   /* ثومية */
+    --c5l: #3c0d0d;
+    --c5t: #ff8080;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    direction: rtl;
+    background-image: radial-gradient(ellipse at 20% 20%, rgba(108,143,255,0.06) 0%, transparent 50%),
+                      radial-gradient(ellipse at 80% 80%, rgba(167,139,250,0.04) 0%, transparent 50%);
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: linear-gradient(160deg, #0d1526 0%, #111828 60%, #0a0f1e 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 36px 24px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%;
+    transform: translateX(-50%);
+    width: 700px; height: 250px;
+    background: radial-gradient(ellipse, rgba(108,143,255,0.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(108,143,255,0.12);
+    border: 1px solid rgba(108,143,255,0.3);
+    border-radius: 30px;
+    padding: 5px 18px;
+    font-size: 0.78rem;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+  }
+  header h1 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #6c8fff 0%, #a78bfa 50%, #60d4b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+  }
+  header p { color: var(--muted); font-size: 0.92rem; }
+  .by-line {
+    margin-top: 10px;
+    font-size: 0.82rem;
+    color: rgba(108,143,255,0.7);
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+
+  /* ===== NAV TABS ===== */
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 18px 24px;
+    background: rgba(19,23,34,0.8);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .tab-btn {
+    padding: 10px 26px;
+    border-radius: 30px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .tab-btn:hover { border-color: var(--accent); color: var(--accent); background: rgba(108,143,255,0.06); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, rgba(108,143,255,0.25), rgba(167,139,250,0.2));
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* ===== SECTIONS ===== */
+  .section { display: none; padding: 24px; max-width: 1500px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  /* ===== SEARCH BAR ===== */
+  .search-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .search-input {
+    width: 100%;
+    max-width: 500px;
+    background: var(--card2);
+    border: 1.5px solid var(--border);
+    border-radius: 30px;
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.95rem;
+    padding: 11px 22px;
+    text-align: right;
+    direction: rtl;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(108,143,255,0.12); }
+  .search-input::placeholder { color: var(--muted); }
+
+  /* ===== LEGEND ===== */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+    justify-content: center;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(19,23,34,0.6);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .legend-dot { width: 12px; height: 12px; border-radius: 50%; }
+
+  /* ===== TABLE ===== */
+  .table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 8px 40px rgba(0,0,0,0.5); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 950px; }
+  thead th {
+    background: #0e1220;
+    padding: 14px 12px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--accent);
+    border-bottom: 2px solid var(--border);
+    position: sticky;
+    top: 10px;
+    z-index: 9;
+  }
+  
+  tbody td { padding: 10px 12px; text-align: center; border-bottom: 1px solid rgba(39,45,74,0.6); vertical-align: middle; line-height: 1.65; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr { transition: filter 0.2s; }
+  tbody tr.hidden-row { display: none; }
+
+  .f1 td { background: var(--c1l); border-right: 4px solid var(--c1t); }
+  .f2 td { background: var(--c2l); border-right: 4px solid var(--c2t); }
+  .f3 td { background: var(--c3l); border-right: 4px solid var(--c3t); }
+  .f4 td { background: var(--c4l); border-right: 4px solid var(--c4t); }
+  .f5 td { background: var(--c5l); border-right: 4px solid var(--c5t); }
+
+  .family-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+  .f1 .family-tag { background: var(--c1); color: #fff; }
+  .f2 .family-tag { background: var(--c2); color: #fff; }
+  .f3 .family-tag { background: var(--c3); color: #fff; }
+  .f4 .family-tag { background: var(--c4); color: #fff; }
+  .f5 .family-tag { background: var(--c5); color: #fff; }
+
+  /* ITALIC scientific names */
+  .sci-name { font-style: italic; color: #90bfff; font-size: 0.84rem; font-weight: 500; }
+  td .sci-name { display: block; }
+
+  /* ===== QUIZ SECTION ===== */
+  .quiz-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .quiz-tab-btn {
+    padding: 13px 30px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--card2);
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s;
+    flex: 1;
+    min-width: 200px;
+    text-align: center;
+  }
+  .quiz-tab-btn:hover { border-color: var(--accent); }
+  .quiz-tab-btn.active { background: linear-gradient(135deg, #1a2f6e, #3a1f6e); border-color: var(--accent); color: #fff; }
+
+  .quiz-part { display: none; }
+  .quiz-part.active { display: block; }
+
+  /* MCQ */
+  .mcq-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+  .progress-bar-wrap { background: var(--border); border-radius: 10px; height: 8px; flex: 1; min-width: 150px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #a78bfa); border-radius: 10px; transition: width 0.4s; }
+  .q-counter { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
+  .score-badge { background: var(--card2); border: 1px solid var(--border); border-radius: 20px; padding: 6px 16px; font-size: 0.9rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
+
+  .question-card {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 30px;
+    margin-bottom: 20px;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .q-text { font-size: 1.12rem; font-weight: 600; line-height: 1.75; color: var(--text); }
+  .q-number { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+  .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media(max-width: 600px) { .options-grid { grid-template-columns: 1fr; } }
+  .option-btn {
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: rgba(28,32,53,0.8);
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: right;
+    transition: all 0.2s;
+    line-height: 1.5;
+  }
+  .option-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(108,143,255,0.1); }
+  .option-btn.correct { border-color: #3dba6f; background: rgba(61,186,111,0.18); color: #5eebb0; }
+  .option-btn.wrong { border-color: #e05555; background: rgba(224,85,85,0.18); color: #ff9090; }
+  .option-btn:disabled { cursor: default; }
+
+  .feedback-box { padding: 14px 18px; border-radius: 12px; font-size: 0.9rem; line-height: 1.6; display: none; }
+  .feedback-box.show { display: block; }
+  .feedback-box.correct { background: rgba(61,186,111,0.12); border: 1px solid #3dba6f; color: #7ee8a2; }
+  .feedback-box.wrong { background: rgba(224,85,85,0.12); border: 1px solid #e05555; color: #ff9090; }
+
+  .nav-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { padding: 12px 28px; border-radius: 12px; border: none; font-family: 'Cairo', sans-serif; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #5a7df0; transform: translateY(-1px); }
+  .btn-secondary { background: var(--card2); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover { border-color: var(--accent); }
+  .btn-success { background: #1e6e3e; color: #fff; }
+  .btn-success:hover { background: #185c34; }
+  .btn-danger { background: #7e1f1f; color: #fff; }
+  .btn-danger:hover { background: #6a1a1a; }
+
+  .results-card { background: var(--card2); border: 1px solid var(--border); border-radius: 20px; padding: 44px; text-align: center; display: none; }
+  .results-card.show { display: block; }
+  .results-score { font-size: 4rem; font-weight: 900; margin: 16px 0; background: linear-gradient(135deg, #6c8fff, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .results-msg { font-size: 1.2rem; color: var(--muted); margin-bottom: 24px; }
+
+  /* ===== FILL TABLE ===== */
+  .fill-intro { background: var(--card2); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 24px; line-height: 1.8; }
+  .fill-intro h3 { color: var(--accent); margin-bottom: 10px; font-size: 1.1rem; }
+
+  .fill-table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+  .fill-table { width: 100%; border-collapse: collapse; min-width: 700px; }
+  .fill-table th { background: #0e1220; padding: 14px 12px; color: var(--accent); font-weight: 700; border-bottom: 2px solid var(--border); text-align: center; font-size: 0.9rem; }
+  .fill-table td { padding: 10px 8px; border-bottom: 1px solid rgba(39,45,74,0.6); vertical-align: middle; text-align: center; }
+  .fill-table td.fixed-cell { font-weight: 600; color: var(--text); background: rgba(108,143,255,0.06); }
+  .fill-input {
+    width: 100%;
+    background: rgba(14,18,32,0.8);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.88rem;
+    padding: 8px 12px;
+    text-align: center;
+    transition: border-color 0.2s;
+    direction: rtl;
+  }
+  .fill-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(108,143,255,0.12); }
+  .fill-input.correct-fill { border-color: #3dba6f; background: rgba(61,186,111,0.08); color: #7ee8a2; }
+  .fill-input.wrong-fill { border-color: #e05555; background: rgba(224,85,85,0.08); color: #ff9090; }
+
+  .fill-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+
+  .fill-results-table { background: var(--card2); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; display: none; margin-top: 16px; }
+  .fill-results-table.show { display: block; }
+  .fill-res-item { display: flex; justify-content: space-between; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--border); gap: 12px; flex-wrap: wrap; }
+  .fill-res-item:last-child { border-bottom: none; }
+  .fill-res-q { font-size: 0.88rem; color: var(--muted); flex: 2; }
+  .fill-res-ans { font-size: 0.88rem; font-weight: 700; }
+  .fill-res-ans.no { color: #e05555; }
+  .fill-res-correct { font-size: 0.82rem; color: #60d4b8; flex: 1; text-align: left; }
+
+  /* علل section */
+  .illa-card { background: var(--card2); border: 1px solid var(--border); border-radius: 16px; margin-bottom: 14px; overflow: hidden; transition: border-color 0.2s; }
+  .illa-card:hover { border-color: rgba(108,143,255,0.4); }
+  .illa-q { padding: 18px 20px; font-weight: 700; font-size: 0.95rem; display: flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; transition: background 0.2s; }
+  .illa-q:hover { background: rgba(108,143,255,0.05); }
+  .illa-num { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700; flex-shrink: 0; }
+  .illa-arrow { margin-right: auto; color: var(--muted); font-size: 0.8rem; transition: transform 0.3s; }
+  .illa-card.open .illa-arrow { transform: rotate(180deg); }
+  .illa-ans { display: none; padding: 14px 20px 18px; font-size: 0.92rem; line-height: 1.85; color: #a0d4b8; border-top: 1px solid var(--border); }
+  .illa-card.open .illa-ans { display: block; }
+  .illa-reveal-all { margin-bottom: 16px; }
+
+  /* Section title */
+  .section-title { color: var(--accent); margin-bottom: 14px; font-size: 1.15rem; font-weight: 700; }
+
+  /* Responsive */
+  @media(max-width: 768px) {
+    header h1 { font-size: 1.6rem; }
+    .section { padding: 12px; }
+    table { font-size: 0.8rem; }
+    .question-card { padding: 20px; }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+  /* Score total line */
+  .score-line { text-align: center; padding: 10px; font-size: 1rem; font-weight: 700; color: var(--accent); margin-bottom: 12px; }
+  @media print {
+  body { background: white !important; color: black !important; }
+  header, .tabs, .search-wrap, .legend, .nav-btns, .quiz-tabs, #q-counter, .progress-bar-wrap { display: none !important; } /* إخفاء العناصر غير الضرورية */
+  .section { display: block !important; padding: 0 !important; }
+  .table-wrap { box-shadow: none !important; border: 1px solid #000 !important; overflow: visible !important; }
+  table { width: 100% !important; table-layout: fixed !important; font-size: 10pt !important; }
+  th, td { border: 1px solid #000 !important; color: black !important; background: white !important; padding: 4px !important; }
+  .family-tag { color: black !important; border: 1px solid #000 !important; background: none !important; }
+  @page { size: A4 landscape; margin: 5mm; } /* الطباعة بالعرض عشان الجدول يلم نفسه في صفحة واحدة */
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">🌿 مادة الخضر العملي</div>
+  <h1>ملخص العائلات النباتية الخمس</h1>
+  <p>الصليبية · الخيمية · البقولية · الزنبقية · الثومية</p>
+  <div class="by-line">By Eng. Youssef Ibrahim</div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('table', this)">📋 الجدول الشامل</button>
+  <button class="tab-btn" onclick="switchTab('quiz', this)">🧪 اختبر نفسك</button>
+  <button class="tab-btn" onclick="switchTab('illa', this)">💡 أسئلة علّل</button>
+</div>
+
+<!-- ===== TABLE SECTION ===== -->
+<div id="tab-table" class="section active">
+
+  <div class="search-wrap">
+    <input class="search-input" id="search-input" type="text" placeholder="🔍 ابحث عن نبات أو عائلة..." oninput="filterTable(this.value)" />
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><span class="legend-dot" style="background:var(--c1t)"></span> الصليبية</div>
+    <div class="legend-item"><span class="legend-dot" style="background:var(--c2t)"></span> الخيمية</div>
+    <div class="legend-item"><span class="legend-dot" style="background:var(--c3t)"></span> البقولية</div>
+    <div class="legend-item"><span class="legend-dot" style="background:var(--c4t)"></span> الزنبقية</div>
+    <div class="legend-item"><span class="legend-dot" style="background:var(--c5t)"></span> الثومية</div>
+  </div>
+
+  <div class="table-wrap">
+    <table id="main-table">
+      <button onclick="window.print()" class="btn-print">طباعة الملخص PDF</button>
+
+      <thead>
+        <tr>
+          <th>العائلة</th>
+          <th>النبات</th>
+          <th>الاسم العلمي</th>
+          <th>الوصف النباتي</th>
+          <th>الزهرة / التلقيح / الثمرة</th>
+          <th>الجزء المأكول</th>
+          <th>أهم الأصناف</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <!-- BRASSICACEAE -->
+        <tr class="f1">
+          <td><span class="family-tag">الصليبية</span><br><span class="sci-name">Brassicaceae</span></td>
+          <td>الكرنب</td>
+          <td><span class="sci-name">Brassica oleracea var. capitata</span></td>
+          <td>عشبية حولية أو ذو حولين — تكاثر جنسي بالبذرة مباشرةً أو بالشتلة</td>
+          <td>خنثى / خلطي بالحشرات (self-incompatibility) / <b>خردلة</b></td>
+          <td>الأوراق (الرأس)</td>
+          <td>البلدي · البرونزويك · القاهرة · ردروك · سافوكيرلد</td>
+        </tr>
+        <tr class="f1">
+          <td><span class="family-tag">الصليبية</span></td>
+          <td>القنبيط</td>
+          <td><span class="sci-name">Brassica oleracea var. botrytis</span></td>
+          <td>عشبية حولية أو ذو حولين</td>
+          <td>خنثى / خلطي بالحشرات / خردلة</td>
+          <td>القرص الزهري</td>
+          <td>السلطاني · الأمشيري · زينة الخريف · عديم النظير</td>
+        </tr>
+        <tr class="f1">
+          <td><span class="family-tag">الصليبية</span></td>
+          <td>البروكلي</td>
+          <td><span class="sci-name">Brassica oleracea var. italica</span></td>
+          <td>عشبية حولية أو ذو حولين</td>
+          <td>خنثى / خلطي بالحشرات / خردلة</td>
+          <td>القرص الزهري</td>
+          <td>مانتادور · جراندي</td>
+        </tr>
+        <tr class="f1">
+          <td><span class="family-tag">الصليبية</span></td>
+          <td>كرنب بروكسيل</td>
+          <td><span class="sci-name">Brassica oleracea var. gemmifera</span></td>
+          <td>عشبية حولية أو ذو حولين</td>
+          <td>خنثى / خلطي بالحشرات / خردلة</td>
+          <td>الكرنبيات</td>
+          <td>لونج ايلاند إمبروفيد · هاف ووارف إمبروفيد · جادكروس</td>
+        </tr>
+        <tr class="f1">
+          <td><span class="family-tag">الصليبية</span></td>
+          <td>كرنب أبو ركبة</td>
+          <td><span class="sci-name">Brassica oleracea var. gongylodes</span></td>
+          <td>عشبية حولية أو ذو حولين</td>
+          <td>خنثى / خلطي بالحشرات / خردلة</td>
+          <td>الساق المتشحمة</td>
+          <td>هوايت فينا · بيربل فينا</td>
+        </tr>
+        <tr class="f1">
+          <td><span class="family-tag">الصليبية</span></td>
+          <td>اللفت</td>
+          <td><span class="sci-name">Brassica rapa</span></td>
+          <td>عشبية حولية — ثمرتها خردلة طويلة بذورها في صف واحد — ميسم كبير مفصص</td>
+          <td>خنثى / خلطي بالحشرات / خردلة</td>
+          <td>الجذر</td>
+          <td>البلدي · هوايت ميلان · هوايت إيج</td>
+        </tr>
+        <tr class="f1">
+          <td><span class="family-tag">الصليبية</span></td>
+          <td>الجرجير</td>
+          <td><span class="sci-name">Eruca sativa</span></td>
+          <td>عشبية حولية — ثمرتها خردلة طويلة بذورها في صفين — ميسم صغير غير مفصص</td>
+          <td>خنثى / خلطي بالحشرات / خردلة</td>
+          <td>الأوراق</td>
+          <td>البلدي</td>
+        </tr>
+        <tr class="f1">
+          <td><span class="family-tag">الصليبية</span></td>
+          <td>الفجل</td>
+          <td><span class="sci-name">Raphanus sativus</span></td>
+          <td>عشبية حولية — ثمرتها فيها اختناقات توضح أماكن البذور — ميسم صغير مفصص</td>
+          <td>خنثى / خلطي بالحشرات / خردلة</td>
+          <td>الجذر</td>
+          <td>البلدي · هوايت إيسيكل · إيرلي إسكارليت جلوب</td>
+        </tr>
+
+        <!-- UMBELLIFERAE -->
+        <tr class="f2">
+          <td><span class="family-tag">الخيمية</span><br><span class="sci-name">Umbelliferae</span></td>
+          <td>الكرفس</td>
+          <td><span class="sci-name">Apium graveolens var. dulce</span></td>
+          <td>عشبية حولية أو ثنائية الحول — تكاثر جنسي بالبذرة</td>
+          <td>خنثى / خلطي بالحشرات (Protogeny) / منشقة</td>
+          <td>أعناق الأوراق</td>
+          <td>البلدي · يوتا 165 · جانيت باسكال · جولدن سلف بلانشنج</td>
+        </tr>
+        <tr class="f2">
+          <td><span class="family-tag">الخيمية</span></td>
+          <td>البقدونس</td>
+          <td><span class="sci-name">Petroselinum crispum</span></td>
+          <td>عشبية حولية أو ثنائية الحول</td>
+          <td>خنثى / خلطي بالحشرات / منشقة</td>
+          <td>الأوراق والساق</td>
+          <td>البلدي · الكيرلد · هامبورج</td>
+        </tr>
+        <tr class="f2">
+          <td><span class="family-tag">الخيمية</span></td>
+          <td>الشبت</td>
+          <td><span class="sci-name">Anethum graveolens</span></td>
+          <td>عشبية حولية أو ثنائية الحول</td>
+          <td>خنثى / خلطي بالحشرات / منشقة</td>
+          <td>الأوراق</td>
+          <td>البلدي · بوكيد</td>
+        </tr>
+        <tr class="f2">
+          <td><span class="family-tag">الخيمية</span></td>
+          <td>الجزر</td>
+          <td><span class="sci-name">Daucus carota</span></td>
+          <td>عشبية حولية — اللحاء مسؤول عن الجودة (يخزن السكريات والصبغات) — كلما اتسع اللحاء وقل القلب زادت الجودة</td>
+          <td>خنثى / خلطي بالحشرات / منشقة</td>
+          <td>الجزء العلوي من الجذر المتشحم بالغذاء</td>
+          <td>البلدي · شانتيناي · الإمبراطور · نانتس</td>
+        </tr>
+
+        <!-- FABACEAE -->
+        <tr class="f3">
+          <td><span class="family-tag">البقولية</span><br><span class="sci-name">Fabaceae</span></td>
+          <td>الفاصوليا</td>
+          <td><span class="sci-name">Phaseolus vulgaris</span></td>
+          <td>عشبية حولية — تُزرع بالبذرة في الأرض المستديمة مباشرةً ولا ينجح شتلها</td>
+          <td>خنثى / ذاتي (Cleistogamy — الأسدية ملتحمة) / قرن</td>
+          <td>القرن / الثمرة</td>
+          <td>جيزة 3 · جيزة 4 · جيزة 5 · جيزة 6 · إيمي مورجان · سافنكثا · بوليستا · سينول · كونتندر · هيلدا · نوفاكس</td>
+        </tr>
+        <tr class="f3">
+          <td><span class="family-tag">البقولية</span></td>
+          <td>البسلة</td>
+          <td><span class="sci-name">Pisum sativum</span></td>
+          <td>عشبية حولية — ورقة مركبة وريقات متقابلة والوريقة الطرفية تتحور إلى محلاق كبير وأذنات كبيرة</td>
+          <td>خنثى / ذاتي / قرن</td>
+          <td>القرن / البذرة</td>
+          <td>ألاسكا · ماستر B · ليتيل مارفل · لينكولن · ماموث · مولتنج شوجر</td>
+        </tr>
+        <tr class="f3">
+          <td><span class="family-tag">البقولية</span></td>
+          <td>اللوبيا</td>
+          <td><span class="sci-name">Vigna sinensis</span></td>
+          <td>عشبية حولية — ورقة مركبة من 3 وريقات خضراء زاهية والأذنات كبيرة الحجم</td>
+          <td>خنثى / ذاتي / قرن</td>
+          <td>البذرة</td>
+          <td>البلدي · الأزميرلي · فطريات · كريم 7</td>
+        </tr>
+        <tr class="f3">
+          <td><span class="family-tag">البقولية</span></td>
+          <td>الفول البلدي</td>
+          <td><span class="sci-name">Vicia faba</span></td>
+          <td>عشبية حولية — ورقة مركبة وريقات متبادلة والطرفية تتحور إلى محلاق صغير وأذنات صغيرة</td>
+          <td>خنثى / ذاتي / قرن</td>
+          <td>البذرة</td>
+          <td>القبرصي · أكواد لس · سايكس · إكسهبشن لونج بود</td>
+        </tr>
+
+        <!-- LILIACEAE -->
+        <tr class="f4">
+          <td><span class="family-tag">الزنبقية</span><br><span class="sci-name">Liliaceae</span></td>
+          <td>الأسبرجس</td>
+          <td><span class="sci-name">Asparagus officinalis</span></td>
+          <td>عشبي معمر يمكث 10–15 سنة — يتكاثر بالمهماز أو البذرة أو زراعة الأنسجة — ثنائي المسكن (Dioecious)</td>
+          <td>خنثى / خلطي بالحشرات / علبة</td>
+          <td>المهماز</td>
+          <td>ماري واشنطن · ماري واشنطن 500 · راريتان · يوسي 157 · جرسي كينج · جرسي جنرال · جرسي جيم</td>
+        </tr>
+
+        <!-- ALLIACEAE -->
+        <tr class="f5">
+          <td><span class="family-tag">الثومية</span><br><span class="sci-name">Alliaceae</span></td>
+          <td>البصل</td>
+          <td><span class="sci-name">Allium cepa</span></td>
+          <td>عشبية ثنائي الحول — تكاثر خضري بالفصوص أو البالبل — رائحة مميزة (زيوت طيارة) — ورقة أنبوبية مجوفة كبيرة قليلة العدد</td>
+          <td>خنثى / خلطي بالحشرات (Dichogamy — Protandry) / كبسولة</td>
+          <td>البصلة البسيطة</td>
+          <td>البحيري · الصعيدي · جيزة 20 · جيزة 6 محسن · شندويل 1 · الطلياني الأحمر · هوايت جلوب · هوايت بورتوجال · إيفرجرين</td>
+        </tr>
+        <tr class="f5">
+          <td><span class="family-tag">الثومية</span></td>
+          <td>الثوم</td>
+          <td><span class="sci-name">Allium sativum</span></td>
+          <td>عشبية معمر — لا يُزهر في مصر فلا يكوّن بذوراً — ورقة شريطية غير مجوفة متوسطة الحجم — مضاد حيوي طبيعي (مادة الأليسين)</td>
+          <td>خنثى / خلطي بالحشرات / كبسولة</td>
+          <td>البصلة المركبة (الفصوص)</td>
+          <td>البلدي · الصيني · الياباني</td>
+        </tr>
+        <tr class="f5">
+          <td><span class="family-tag">الثومية</span></td>
+          <td>الكرات المصري</td>
+          <td><span class="sci-name">Allium ampeloprasum</span></td>
+          <td>عشبية — ورقة شريطية غير مجوفة صغيرة كثيرة العدد — بذرة صغيرة شديدة التجاعيد</td>
+          <td>خنثى / خلطي بالحشرات / كبسولة</td>
+          <td>الأوراق</td>
+          <td>المحلي فقط</td>
+        </tr>
+        <tr class="f5">
+          <td><span class="family-tag">الثومية</span></td>
+          <td>كرات أبو شوشة</td>
+          <td><span class="sci-name">Allium ampeloprasum var. porrum</span></td>
+          <td>عشبية — ورقة شريطية غير مجوفة كبيرة قليلة العدد — بذرة متوسطة الحجم والتجاعيد</td>
+          <td>خنثى / خلطي بالحشرات / كبسولة</td>
+          <td>الساق الكاذبة</td>
+          <td>لارج أمريكان فلاج · لونج باريس · ماصلبورج</td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== QUIZ SECTION ===== -->
+<div id="tab-quiz" class="section">
+  <div class="quiz-tabs">
+    <button class="quiz-tab-btn active" onclick="switchQuizTab('mcq', this)">🎯 اختيار من متعدد (70 سؤال)</button>
+    <button class="quiz-tab-btn" onclick="switchQuizTab('fill', this)">📝 أكمل الجدول</button>
+  </div>
+
+  <!-- MCQ PART -->
+  <div id="qpart-mcq" class="quiz-part active">
+    <div class="mcq-header">
+      <span class="q-counter" id="q-counter">سؤال 1 / 70</span>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progress-bar" style="width:1.4%"></div></div>
+      <span class="score-badge" id="score-badge">النتيجة: 0 / 0</span>
+    </div>
+
+    <div class="question-card" id="question-card">
+      <div>
+        <div class="q-number" id="q-num-label"></div>
+        <div class="q-text" id="q-text"></div>
+      </div>
+      <div class="options-grid" id="options-grid"></div>
+      <div class="feedback-box" id="feedback-box"></div>
+    </div>
+
+    <div class="nav-btns">
+      <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()" style="display:none">التالي ←</button>
+      <button class="btn btn-danger" onclick="resetQuiz()">🔄 إعادة الاختبار</button>
+    </div>
+
+    <div class="results-card" id="results-card">
+      <div style="font-size:2.5rem">🏆</div>
+      <div class="results-score" id="results-score"></div>
+      <div class="results-msg" id="results-msg"></div>
+      <button class="btn btn-primary" onclick="resetQuiz()">إعادة الاختبار</button>
+    </div>
+  </div>
+
+  <!-- FILL PART -->
+  <div id="qpart-fill" class="quiz-part">
+    <div class="fill-intro">
+      <h3>📝 اختبار إكمال الجداول</h3>
+      <p>ملء الخانات الفارغة بالإجابة الصحيحة. الاختبار يقبل اختلافات بسيطة في الكتابة مثل الهمزة والألف والتاء المربوطة.</p>
+    </div>
+
+    <h3 class="section-title">جدول 1: بيانات العائلات النباتية</h3>
+    <div class="fill-table-wrap">
+      <table class="fill-table" id="fill-t1">
+        <thead>
+          <tr>
+            <th>العائلة</th>
+            <th>الاسم العلمي للعائلة</th>
+            <th>نوع الزهرة</th>
+            <th>نوع التلقيح</th>
+            <th>نوع الثمرة</th>
+            <th>نوع التكاثر</th>
+          </tr>
+        </thead>
+        <tbody id="fill-t1-body"></tbody>
+      </table>
+    </div>
+
+    <h3 class="section-title" style="margin-top:24px">جدول 2: الأسماء العلمية والجزء المأكول</h3>
+    <div class="fill-table-wrap">
+      <table class="fill-table" id="fill-t2">
+        <thead>
+          <tr>
+            <th>النبات</th>
+            <th>الاسم العلمي</th>
+            <th>الجزء المأكول</th>
+            <th>العائلة</th>
+          </tr>
+        </thead>
+        <tbody id="fill-t2-body"></tbody>
+      </table>
+    </div>
+
+    <div class="fill-actions">
+      <button class="btn btn-success" onclick="checkFill()">✅ تصحيح الإجابات</button>
+      <button class="btn btn-danger" onclick="resetFill()">🔄 إعادة</button>
+    </div>
+
+    <div class="fill-results-table" id="fill-results">
+      <h3 style="color:var(--accent);margin-bottom:14px" id="fill-score-title"></h3>
+      <div id="fill-details"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ILLA SECTION ===== -->
+<div id="tab-illa" class="section">
+  <div class="nav-btns illa-reveal-all">
+    <button class="btn btn-secondary" onclick="toggleAllIlla(true)">📖 كشف كل الإجابات</button>
+    <button class="btn btn-danger" onclick="toggleAllIlla(false)">🔒 إخفاء كل الإجابات</button>
+  </div>
+  <div id="illa-container"></div>
+</div>
+
+<script>
+// =============== HELPERS ===============
+function normalizeAr(str) {
+  if (!str) return '';
+  return str.trim()
+    .replace(/[أإآاٱ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/\s+/g, ' ')
+    .replace(/[ًٌٍَُِّْ]/g, '') // remove tashkeel
+    .toLowerCase();
+}
+
+function isClose(a, b) {
+  const na = normalizeAr(a), nb = normalizeAr(b);
+  if (na === nb) return true;
+  if (nb.length > 5 && (na.includes(nb) || nb.includes(na))) return true;
+  // Allow close scientific name matches (ignoring case differences)
+  if (a.trim().toLowerCase() === b.trim().toLowerCase()) return true;
+  return false;
+}
+
+// =============== TABS ===============
+function switchTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+function switchQuizTab(id, btn) {
+  document.querySelectorAll('.quiz-part').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.quiz-tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('qpart-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+// =============== SEARCH ===============
+function filterTable(val) {
+  const v = val.trim().toLowerCase();
+  document.querySelectorAll('#main-table tbody tr').forEach(tr => {
+    if (!v) { tr.classList.remove('hidden-row'); return; }
+    const text = tr.textContent.toLowerCase();
+    tr.classList.toggle('hidden-row', !text.includes(v));
+  });
+}
+
+// =============== MCQ DATA (70 Questions) ===============
+const mcqData = [
+  // --- BRASSICACEAE (20 Qs) ---
+  { q: 'ما الاسم العلمي للعائلة الصليبية؟', opts: ['Fabaceae','Brassicaceae','Alliaceae','Liliaceae'], ans: 1 },
+  { q: 'ما نوع ثمرة العائلة الصليبية؟', opts: ['قرن','علبة','خردلة','منشقة'], ans: 2 },
+  { q: 'ما نوع التلقيح في العائلة الصليبية رغم أن زهرتها خنثى؟', opts: ['ذاتي','خلطي بالحشرات','خلطي بالهواء','اصطناعي'], ans: 1 },
+  { q: 'ما سبب التلقيح الخلطي في العائلة الصليبية رغم أن زهرتها خنثى؟', opts: ['ظاهرة Cleistogamy','ظاهرة self-incompatibility','ظاهرة Protogeny','الأسدية ملتحمة'], ans: 1 },
+  { q: 'ما المادة التي تعطي العائلة الصليبية طعمها ورائحتها المميزة؟', opts: ['الأليسين','الإيزوبروبيل داي سلفيد','السنجرين','الأليل بروبايل سلفيد'], ans: 2 },
+  { q: 'الاسم العلمي للكرنب العادي؟', opts: ['Brassica rapa','Brassica oleracea var. italica','Brassica oleracea var. capitata','Brassica oleracea var. gongylodes'], ans: 2 },
+  { q: 'الاسم العلمي للقنبيط؟', opts: ['Brassica oleracea var. botrytis','Brassica oleracea var. capitata','Brassica oleracea var. gemmifera','Eruca sativa'], ans: 0 },
+  { q: 'الاسم العلمي للبروكلي؟', opts: ['Brassica oleracea var. botrytis','Brassica oleracea var. italica','Brassica oleracea var. gemmifera','Brassica rapa'], ans: 1 },
+  { q: 'الاسم العلمي لكرنب بروكسيل؟', opts: ['Brassica oleracea var. gemmifera','Brassica oleracea var. italica','Brassica rapa','Raphanus sativus'], ans: 0 },
+  { q: 'الاسم العلمي للفجل؟', opts: ['Eruca sativa','Brassica rapa','Raphanus sativus','Daucus carota'], ans: 2 },
+  { q: 'الاسم العلمي للجرجير؟', opts: ['Raphanus sativus','Eruca sativa','Brassica rapa','Brassica oleracea'], ans: 1 },
+  { q: 'الجزء المأكول من الكرنب؟', opts: ['الجذر','القرص الزهري','الأوراق (الرأس)','الساق'], ans: 2 },
+  { q: 'الجزء المأكول من القنبيط والبروكلي؟', opts: ['الأوراق','القرص الزهري','الجذر','الساق المتشحمة'], ans: 1 },
+  { q: 'الجزء المأكول من كرنب أبو ركبة؟', opts: ['الجذر','الأوراق','الساق المتشحمة','البذرة'], ans: 2 },
+  { q: 'الجزء المأكول من اللفت والفجل؟', opts: ['الأوراق','الساق','الجذر','البذرة'], ans: 2 },
+  { q: 'صنف الكرنب ذو الأوراق الحمراء أو البنفسجية؟', opts: ['البرونزويك','البلدي','ردروك','القاهرة'], ans: 2 },
+  { q: 'صنف الكرنب ذو الأوراق المجعدة؟', opts: ['ردروك','سافوكيرلد','البلدي','البرونزويك'], ans: 1 },
+  { q: 'العلاقة بين حجم الرأس في الكرنب واندماجها؟', opts: ['كلما كبر الرأس زاد الاندماج','كلما صغر الرأس زاد الاندماج','لا علاقة بينهما','كلما صغر الرأس قل الاندماج'], ans: 1 },
+  { q: 'في الفجل (Raphanus)، ما الصفة المميزة لثمرته؟', opts: ['بذور في صفين','بذور في صف واحد','يوجد اختناقات توضح أماكن البذور','ثمرة منشقة'], ans: 2 },
+  { q: 'ما الفرق في الميسم بين جنس Brassica وجنس Eruca؟', opts: ['Brassica ميسمها صغير وEruca كبير','Brassica ميسمها كبير مفصصة وEruca صغير غير مفصص','كلاهما متماثل','Eruca ميسمها كبير مفصصة'], ans: 1 },
+
+  // --- UMBELLIFERAE (10 Qs) ---
+  { q: 'ما الاسم العلمي للعائلة الخيمية؟', opts: ['Brassicaceae','Umbelliferae','Fabaceae','Alliaceae'], ans: 1 },
+  { q: 'نوع ثمرة العائلة الخيمية؟', opts: ['خردلة','علبة','قرن','منشقة'], ans: 3 },
+  { q: 'ما سبب التلقيح الخلطي في الخيمية رغم خنثى زهرتها؟', opts: ['self-incompatibility','Cleistogamy','Protogeny (عدم التوافق الزمني)','Dichogamy'], ans: 2 },
+  { q: 'الاسم العلمي للكرفس؟', opts: ['Petroselinum crispum','Anethum graveolens','Apium graveolens var. dulce','Daucus carota'], ans: 2 },
+  { q: 'الاسم العلمي للبقدونس؟', opts: ['Apium graveolens','Petroselinum crispum','Anethum graveolens','Daucus carota'], ans: 1 },
+  { q: 'الاسم العلمي للشبت؟', opts: ['Apium graveolens','Petroselinum crispum','Daucus carota','Anethum graveolens'], ans: 3 },
+  { q: 'الاسم العلمي للجزر؟', opts: ['Daucus carota','Anethum graveolens','Apium graveolens','Petroselinum crispum'], ans: 0 },
+  { q: 'الجزء المأكول من الكرفس؟', opts: ['الأوراق','الجذر','أعناق الأوراق','البذرة'], ans: 2 },
+  { q: 'لماذا منطقة اللحاء مسؤولة عن الجودة في الجزر؟', opts: ['لأنها تحتوي على ألياف','لأن السكريات والصبغات تتراكم فيها','لأنها الجزء الخارجي','لأنها تحتوي على النشا'], ans: 1 },
+  { q: 'لماذا تنخفض نسبة الإنبات في الجزر؟', opts: ['بسبب صغر البذرة','بسبب نضج الرتب الخارجية قبل الداخلية فتختلط الناضجة مع غير الناضجة','بسبب الصقيع','بسبب التلقيح الخلطي'], ans: 1 },
+
+  // --- FABACEAE (15 Qs) ---
+  { q: 'ما الاسم العلمي للعائلة البقولية؟', opts: ['Brassicaceae','Liliaceae','Fabaceae','Alliaceae'], ans: 2 },
+  { q: 'نوع ثمرة العائلة البقولية؟', opts: ['خردلة','علبة','قرن','منشقة'], ans: 2 },
+  { q: 'لماذا التلقيح ذاتي في العائلة البقولية؟', opts: ['الزهرة خنثى والأسدية ملتحمة مع ظاهرة Cleistogamy','ظاهرة Protogeny','self-incompatibility','الأسدية منفصلة'], ans: 0 },
+  { q: 'الاسم العلمي للفاصوليا؟', opts: ['Pisum sativum','Vicia faba','Vigna sinensis','Phaseolus vulgaris'], ans: 3 },
+  { q: 'الاسم العلمي للبسلة؟', opts: ['Phaseolus vulgaris','Pisum sativum','Vigna sinensis','Vicia faba'], ans: 1 },
+  { q: 'الاسم العلمي للوبيا؟', opts: ['Pisum sativum','Phaseolus vulgaris','Vigna sinensis','Vicia faba'], ans: 2 },
+  { q: 'الاسم العلمي للفول البلدي؟', opts: ['Vigna sinensis','Pisum sativum','Phaseolus vulgaris','Vicia faba'], ans: 3 },
+  { q: 'الجزء المأكول من الفول البلدي واللوبيا؟', opts: ['القرن','الأوراق','البذرة','الجذر'], ans: 2 },
+  { q: 'ما الفرق بين الفاصوليا قصيرة محدودة وغير محدودة النمو؟', opts: ['الفرق في لون الأوراق','محدودة النمو برعمها الطرفي زهري فتتوقف النموات الخضرية وإنتاجيتها أقل','لا فرق','غير محدودة برعمها الطرفي زهري'], ans: 1 },
+  { q: 'سمك قرن الفاصوليا المخصص للتصدير (فائق الرفع)؟', opts: ['أكبر من 10 مم','من 8-10 مم','من 6-8 مم','أقل من 6 مم'], ans: 3 },
+  { q: 'صنف الفاصوليا المناسب للزراعة المحمية (الصوب)؟', opts: ['جيزة 6','هيلدا ونوفاكس','برنكو','بوليستا'], ans: 1 },
+  { q: 'صنف الفاصوليا للحصول على بذور خضراء؟', opts: ['جيزة 3','دوارف هورتيكلتشر','ألاسكا','إيمي مورجان'], ans: 1 },
+  { q: 'صنف اللوبيا المقاوم للصدأ في العروة الخريفية؟', opts: ['البلدي','الأزميرلي','فطريات','كريم 7'], ans: 2 },
+  { q: 'صنف البسلة ذو بذور كبيرة ملساء ونسبة نشا 46%؟', opts: ['ماستر B','ليتيل مارفل','ألاسكا','لينكولن'], ans: 2 },
+  { q: 'صنف الفول ذو القرن الطويل يحتوي على 8-10 بذور؟', opts: ['القبرصي','سايكس','أكواد لس','إكسهبشن لونج بود'], ans: 3 },
+
+  // --- LILIACEAE (8 Qs) ---
+  { q: 'ما الاسم العلمي للعائلة الزنبقية؟', opts: ['Fabaceae','Alliaceae','Liliaceae','Brassicaceae'], ans: 2 },
+  { q: 'نوع ثمرة العائلة الزنبقية؟', opts: ['قرن','خردلة','منشقة','علبة'], ans: 3 },
+  { q: 'الأسبرجس نبات عشبي معمر يمكث في الأرض؟', opts: ['3-5 سنوات','5-7 سنوات','10-15 سنة','20-25 سنة'], ans: 2 },
+  { q: 'الجزء المأكول من الأسبرجس؟', opts: ['الجذر','الأوراق','المهماز','البذرة'], ans: 2 },
+  { q: 'الأسبرجس من حيث الجنس؟', opts: ['نبات خنثى أحادي المسكن','ثنائي المسكن Dioecious','أحادي الجنس وأحادي المسكن Andromonoecious','ثنائي الجنس وثنائي المسكن'], ans: 1 },
+  { q: 'طور الإنتاج في الأسبرجس يبدأ في السنة الثالثة ويستمر؟', opts: ['سنتين','3-5 سنوات','10-15 سنة','20 سنة'], ans: 2 },
+  { q: 'الصنف المقاوم للصدأ طوله 20 سم بلا رتبة بنفسجية في الأسبرجس؟', opts: ['ماري واشنطن','ماري واشنطن 500','راريتان','يوسي 157'], ans: 1 },
+  { q: 'مواصفات الصنف الجيد في الأسبرجس؟', opts: ['مهماز مفكك طويل الألياف','مهماز مندمج سميك قليل الألياف مبكر النضج مقاوم للأمراض','مهماز رفيع طوله أكثر من 30 سم','مهماز ذو رتبة بنفسجية'], ans: 1 },
+
+  // --- ALLIACEAE (17 Qs) ---
+  { q: 'ما الاسم العلمي للعائلة الثومية؟', opts: ['Liliaceae','Fabaceae','Alliaceae','Brassicaceae'], ans: 2 },
+  { q: 'نوع ثمرة العائلة الثومية؟', opts: ['علبة','قرن','منشقة','كبسولة أو علبة'], ans: 3 },
+  { q: 'ما سبب التلقيح الخلطي في الثومية رغم خنثى زهرتها؟', opts: ['self-incompatibility','Cleistogamy','Dichogamy من نوع Protandry','Protogeny'], ans: 2 },
+  { q: 'الاسم العلمي للبصل؟', opts: ['Allium sativum','Allium cepa','Allium ampeloprasum','Allium porrum'], ans: 1 },
+  { q: 'الاسم العلمي للثوم؟', opts: ['Allium cepa','Allium ampeloprasum','Allium sativum','Allium kurat'], ans: 2 },
+  { q: 'الجزء المأكول من البصل؟', opts: ['البصلة المركبة','البصلة البسيطة','الأوراق','الساق الكاذبة'], ans: 1 },
+  { q: 'الجزء المأكول من الثوم؟', opts: ['الأوراق','البصلة البسيطة','البصلة المركبة (الفصوص)','الجذر'], ans: 2 },
+  { q: 'شكل ورقة البصل؟', opts: ['شريطية غير مجوفة','أنبوبية مجوفة كبيرة قليلة العدد','شريطية مجوفة','مركبة'], ans: 1 },
+  { q: 'شكل ورقة الثوم؟', opts: ['أنبوبية مجوفة','شريطية غير مجوفة متوسطة','شريطية صغيرة كثيرة','مجعدة'], ans: 1 },
+  { q: 'المادة المسؤولة عن حرافة البصل؟', opts: ['الأليسين','السنجرين','إيزوبروبيل داي سلفيد','أليل بروبايل سلفيد'], ans: 2 },
+  { q: 'المادة المسؤولة عن حرافة الثوم؟', opts: ['السنجرين','إيزوبروبيل داي سلفيد','أليل بروبايل سلفيد وأليل داي سلفيد','الأليسين فقط'], ans: 2 },
+  { q: 'لماذا يعتبر الثوم مضاداً حيوياً طبيعياً؟', opts: ['بسبب السنجرين','بسبب الزيوت الطيارة','بسبب مادة الأليسين','بسبب الأليل بروبايل سلفيد'], ans: 2 },
+  { q: 'لماذا القدرة التخزينية في الصنف البحيري أعلى من الصعيدي؟', opts: ['لأن رطوبته أعلى','لأن حرافته أعلى وقشرته أسمك ونسبة الرطوبة أقل','لأن الصعيدي حجمه أكبر','لا فرق بينهما'], ans: 1 },
+  { q: 'أصناف البصل المخصصة للتصدير؟', opts: ['البحيري والصعيدي','جيزة 20 وجيزة 6 محسن وشندويل 1','الطلياني الأحمر','هوايت بورتوجال'], ans: 1 },
+  { q: 'صنف البصل مبكر النضج ذو حرافة متوسطة؟', opts: ['البحيري','الصعيدي','شندويل 1','جيزة 20'], ans: 2 },
+  { q: 'لأن الثوم لا يُزهر في مصر فإنه؟', opts: ['يتكاثر بالبذور فقط','لا يتكاثر','يتكاثر خضرياً بالفصوص ولا يكوّن بذوراً','يزهر ولا يثمر'], ans: 2 },
+  { q: 'صنف الثوم الأكثر حرافةً؟', opts: ['الصيني','الياباني','البلدي','كلهم متساوون'], ans: 2 },
+];
+
+// =============== MCQ LOGIC ===============
+let qIndex = 0, score = 0, answered = 0;
+let shuffled = [];
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function initQuiz() {
+  shuffled = shuffle(mcqData);
+  qIndex = 0; score = 0; answered = 0;
+  document.getElementById('results-card').classList.remove('show');
+  document.getElementById('question-card').style.display = 'flex';
+  document.getElementById('next-btn').style.display = 'none';
+  updateScoreBadge();
+  renderQuestion();
+}
+
+function renderQuestion() {
+  if (qIndex >= shuffled.length) { showResults(); return; }
+  const q = shuffled[qIndex];
+  document.getElementById('q-num-label').textContent = `السؤال ${qIndex + 1} من ${shuffled.length}`;
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('progress-bar').style.width = ((qIndex / shuffled.length) * 100) + '%';
+  document.getElementById('q-counter').textContent = `سؤال ${qIndex + 1} / ${shuffled.length}`;
+
+  const grid = document.getElementById('options-grid');
+  grid.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.textContent = opt;
+    btn.onclick = () => selectAnswer(i);
+    grid.appendChild(btn);
+  });
+  document.getElementById('feedback-box').className = 'feedback-box';
+  document.getElementById('feedback-box').textContent = '';
+  document.getElementById('next-btn').style.display = 'none';
+}
+
+function selectAnswer(chosen) {
+  const q = shuffled[qIndex];
+  const btns = document.querySelectorAll('.option-btn');
+  btns.forEach(b => b.disabled = true);
+  answered++;
+  const fb = document.getElementById('feedback-box');
+  if (chosen === q.ans) {
+    btns[chosen].classList.add('correct');
+    score++;
+    fb.textContent = '✅ إجابة صحيحة!';
+    fb.className = 'feedback-box correct show';
+  } else {
+    btns[chosen].classList.add('wrong');
+    btns[q.ans].classList.add('correct');
+    fb.textContent = `❌ خطأ — الإجابة الصحيحة: ${q.opts[q.ans]}`;
+    fb.className = 'feedback-box wrong show';
+  }
+  updateScoreBadge();
+  document.getElementById('next-btn').style.display = 'inline-flex';
+}
+
+function updateScoreBadge() {
+  document.getElementById('score-badge').textContent = `النتيجة: ${score} / ${answered}`;
+}
+
+function nextQuestion() {
+  qIndex++;
+  renderQuestion();
+}
+
+function showResults() {
+  document.getElementById('question-card').style.display = 'none';
+  document.getElementById('next-btn').style.display = 'none';
+  const pct = Math.round((score / shuffled.length) * 100);
+  document.getElementById('results-score').textContent = `${score} / ${shuffled.length}`;
+  let msg = pct >= 90 ? '🏆 ممتاز! أنت مستعد للامتحان!' :
+            pct >= 75 ? '👍 كويس جداً! استمر في المذاكرة' :
+            pct >= 60 ? '📚 مقبول، راجع المعلومات الضعيفة' :
+            '💪 لازم تراجع أكتر — هتعدي بإذن الله!';
+  document.getElementById('results-msg').textContent = msg;
+  document.getElementById('results-card').classList.add('show');
+}
+
+function resetQuiz() {
+  document.getElementById('question-card').style.display = 'flex';
+  document.getElementById('results-card').classList.remove('show');
+  initQuiz();
+}
+
+// =============== FILL DATA ===============
+const fillT1Data = [
+  { family: 'الصليبية', sci: 'Brassicaceae', flower: 'خنثى', pollination: 'خلطي بالحشرات', fruit: 'خردلة', repro: 'جنسي بالبذرة أو بالشتلة' },
+  { family: 'الخيمية',  sci: 'Umbelliferae', flower: 'خنثى', pollination: 'خلطي بالحشرات', fruit: 'منشقة', repro: 'جنسي بالبذرة' },
+  { family: 'البقولية', sci: 'Fabaceae',      flower: 'خنثى', pollination: 'ذاتي',          fruit: 'قرن',    repro: 'جنسي بالبذرة في الأرض المستديمة' },
+  { family: 'الزنبقية', sci: 'Liliaceae',     flower: 'خنثى', pollination: 'خلطي بالحشرات', fruit: 'علبة',   repro: 'بالمهماز أو البذرة أو زراعة الأنسجة' },
+  { family: 'الثومية',  sci: 'Alliaceae',     flower: 'خنثى', pollination: 'خلطي بالحشرات', fruit: 'كبسولة أو علبة', repro: 'خضري بالفصوص أو البالبل' },
+];
+
+const fillT2Data = [
+  { name: 'الكرنب',        sci: 'Brassica oleracea var. capitata', edible: 'الأوراق (الرأس)',       family: 'الصليبية' },
+  { name: 'القنبيط',       sci: 'Brassica oleracea var. botrytis', edible: 'القرص الزهري',          family: 'الصليبية' },
+  { name: 'البروكلي',      sci: 'Brassica oleracea var. italica',  edible: 'القرص الزهري',          family: 'الصليبية' },
+  { name: 'اللفت',         sci: 'Brassica rapa',                   edible: 'الجذر',                 family: 'الصليبية' },
+  { name: 'الفجل',         sci: 'Raphanus sativus',                edible: 'الجذر',                 family: 'الصليبية' },
+  { name: 'الجرجير',       sci: 'Eruca sativa',                    edible: 'الأوراق',               family: 'الصليبية' },
+  { name: 'الكرفس',        sci: 'Apium graveolens var. dulce',     edible: 'أعناق الأوراق',         family: 'الخيمية' },
+  { name: 'البقدونس',      sci: 'Petroselinum crispum',            edible: 'الأوراق والساق',        family: 'الخيمية' },
+  { name: 'الشبت',         sci: 'Anethum graveolens',              edible: 'الأوراق',               family: 'الخيمية' },
+  { name: 'الجزر',         sci: 'Daucus carota',                   edible: 'الجزء العلوي من الجذر المتشحم', family: 'الخيمية' },
+  { name: 'الفاصوليا',     sci: 'Phaseolus vulgaris',              edible: 'القرن / الثمرة',        family: 'البقولية' },
+  { name: 'البسلة',        sci: 'Pisum sativum',                   edible: 'القرن / البذرة',        family: 'البقولية' },
+  { name: 'اللوبيا',       sci: 'Vigna sinensis',                  edible: 'البذرة',                family: 'البقولية' },
+  { name: 'الفول البلدي',  sci: 'Vicia faba',                      edible: 'البذرة',                family: 'البقولية' },
+  { name: 'الأسبرجس',      sci: 'Asparagus officinalis',           edible: 'المهماز',               family: 'الزنبقية' },
+  { name: 'البصل',         sci: 'Allium cepa',                     edible: 'البصلة البسيطة',        family: 'الثومية' },
+  { name: 'الثوم',         sci: 'Allium sativum',                  edible: 'البصلة المركبة (الفصوص)', family: 'الثومية' },
+  { name: 'الكرات المصري', sci: 'Allium ampeloprasum',             edible: 'الأوراق',               family: 'الثومية' },
+  { name: 'كرات أبو شوشة', sci: 'Allium ampeloprasum var. porrum', edible: 'الساق الكاذبة',        family: 'الثومية' },
+];
+
+function buildFillTables() {
+  // Table 1
+  const t1body = document.getElementById('fill-t1-body');
+  t1body.innerHTML = '';
+  fillT1Data.forEach((row, ri) => {
+    const cols = ['sci','flower','pollination','fruit','repro'];
+    const hide = shuffle(cols).slice(0, 2);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="fixed-cell">${row.family}</td>`;
+    cols.forEach(col => {
+      const td = document.createElement('td');
+      if (hide.includes(col)) {
+        td.innerHTML = `<input class="fill-input" data-table="t1" data-row="${ri}" data-col="${col}" placeholder="أكمل..." />`;
+      } else {
+        td.className = 'fixed-cell';
+        if (col === 'sci') td.innerHTML = `<em>${row[col]}</em>`;
+        else td.textContent = row[col];
+      }
+      tr.appendChild(td);
+    });
+    t1body.appendChild(tr);
+  });
+
+  // Table 2
+  const t2body = document.getElementById('fill-t2-body');
+  t2body.innerHTML = '';
+  fillT2Data.forEach((row, ri) => {
+    const allCols = ['sci','edible','family'];
+    const hide = shuffle(allCols).slice(0, 2);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="fixed-cell">${row.name}</td>`;
+    allCols.forEach(col => {
+      const td = document.createElement('td');
+      if (hide.includes(col)) {
+        const isItalic = col === 'sci';
+        td.innerHTML = `<input class="fill-input" data-table="t2" data-row="${ri}" data-col="${col}" placeholder="${isItalic ? 'الاسم العلمي...' : 'أكمل...'}" style="${isItalic ? 'font-style:italic;' : ''}" />`;
+      } else {
+        td.className = 'fixed-cell';
+        if (col === 'sci') td.innerHTML = `<em>${row[col]}</em>`;
+        else td.textContent = row[col];
+      }
+      tr.appendChild(td);
+    });
+    t2body.appendChild(tr);
+  });
+}
+
+function checkFill() {
+  const inputs = document.querySelectorAll('.fill-input');
+  let total = 0, correct = 0;
+  const details = [];
+
+  inputs.forEach(inp => {
+    const table = inp.dataset.table;
+    const ri = parseInt(inp.dataset.row);
+    const col = inp.dataset.col;
+    const src = table === 't1' ? fillT1Data[ri] : fillT2Data[ri];
+    const expected = src[col];
+    const userVal = inp.value;
+    total++;
+    const ok = isClose(userVal, expected);
+    if (ok) { correct++; inp.classList.add('correct-fill'); inp.classList.remove('wrong-fill'); }
+    else { inp.classList.add('wrong-fill'); inp.classList.remove('correct-fill'); }
+    details.push({ label: `${table==='t1' ? fillT1Data[ri].family : fillT2Data[ri].name} — ${col}`, userVal, expected, ok });
+  });
+
+  const res = document.getElementById('fill-results');
+  res.classList.add('show');
+  const pct = Math.round((correct / total) * 100);
+  document.getElementById('fill-score-title').textContent = `النتيجة: ${correct} / ${total} (${pct}%)`;
+  const det = document.getElementById('fill-details');
+  det.innerHTML = details.filter(d => !d.ok).map(d => `
+    <div class="fill-res-item">
+      <span class="fill-res-q">${d.label}</span>
+      <span class="fill-res-ans no">إجابتك: ${d.userVal || '(فارغة)'}</span>
+      <span class="fill-res-correct">الصحيح: <em>${d.expected}</em></span>
+    </div>
+  `).join('') || '<p style="color:#4caf7d;padding:8px">🎉 كل الإجابات صحيحة!</p>';
+}
+
+function resetFill() {
+  document.getElementById('fill-results').classList.remove('show');
+  buildFillTables();
+}
+
+// =============== ILLA DATA ===============
+const illaData = [
+  { q: 'على الرغم من أن الزهرة خنثى في العائلة الصليبية إلا أن التلقيح خلطي بالحشرات؟', a: 'بسبب وجود ظاهرة عدم التوافق الذاتي (self-incompatibility) — أي أن حبوب اللقاح لا تستطيع إخصاب بويضات نفس الزهرة.' },
+  { q: 'تتميز العائلة الصليبية بطعم ورائحة مميزة؟', a: 'بسبب وجود مواد كبريتية مثل مادة السنجرين.' },
+  { q: 'توجد علاقة عكسية بين حجم الرأس واندماج الرأس في الكرنب؟', a: 'كلما كانت الرأس كبيرة تكون مفككة، وكلما كانت الرأس صغيرة تكون مندمجة.' },
+  { q: 'على الرغم من أن الزهرة خنثى في العائلة الخيمية إلا أن التلقيح خلطي بالحشرات؟', a: 'بسبب وجود ظاهرة عدم التوافق الزمني Protogeny — أي أن الكربلة تنضج قبل الأسدية في نفس الزهرة.' },
+  { q: 'منطقة اللحاء هي المسؤولة عن الجودة في الجزر؟', a: 'لأن هذه المنطقة تتراكم فيها السكريات والصبغات — وكلما اتسعت منطقة اللحاء وقلت منطقة القلب زادت جودة الجزر.' },
+  { q: 'انخفاض نسبة الإنبات في الجزر من 70 إلى 75%؟', a: 'نظراً لطبيعة خروج الأزهار في الجزر على شكل رتب — تنضج الرتب الخارجية قبل الداخلية — فعند الحصاد تختلط البذور الناضجة وغير الناضجة مما يخفض نسبة الإنبات.' },
+  { q: 'يكون التلقيح ذاتياً في العائلة البقولية؟', a: 'لأن الزهرة خنثى والأسدية ملتحمة — بالإضافة إلى وجود ظاهرة Cleistogamy (التلقيح المغلق) أي يحدث التلقيح والإخصاب قبل تفتح الزهرة.' },
+  { q: 'يفضل زراعة صنف فطريات في اللوبيا في العروة الخريفية؟', a: 'لأنه مقاوم لمرض الصدأ الذي ينتشر في هذه العروة.' },
+  { q: 'لا يفضل زراعة صنف الأزميرلي في اللوبيا في العروة الخريفية؟', a: 'لأنه حساس ويصاب بمرض الصدأ مما يؤدي إلى خسارة في المحصول.' },
+  { q: 'الأسبرجس نبات محدود الانتشار في مصر؟', a: 'بسبب صغر المساحة المنزرعة وارتفاع سعره وعدم توافقه مع ذوق المستهلك المصري.' },
+  { q: 'على الرغم من أن الزهرة خنثى في العائلة الثومية إلا أن التلقيح خلطي بالحشرات؟', a: 'بسبب وجود ظاهرة Dichogamy من النوع Protandry — أي أن الأسدية تنضج قبل الكربلة في نفس الزهرة مما يمنع التلقيح الذاتي.' },
+  { q: 'ما المادة المسؤولة عن الحرافة في البصل؟', a: 'إيزوبروبيل داي سلفيد.' },
+  { q: 'القدرة التخزينية في الصنف البحيري أعلى من الصنف الصعيدي؟', a: 'لأن شدة الحرافة في الصنف البحيري أعلى — ونسبة المواد الصلبة الذائبة (TSS) أعلى — ونسبة الرطوبة أقل — وقشرته الخارجية أسمك مما يجعله أقل عرضة للإصابة.' },
+  { q: 'ما المادة المسؤولة عن الحرافة في الثوم؟', a: 'أليل بروبايل سلفيد وأليل داي سلفيد.' },
+  { q: 'يعتبر الثوم مضاداً حيوياً طبيعياً؟', a: 'لأنه يحتوي على مادة الأليسين التي لها خصائص مضادة للبكتيريا والميكروبات.' },
+];
+
+function buildIlla() {
+  const cont = document.getElementById('illa-container');
+  cont.innerHTML = '';
+  illaData.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = 'illa-card';
+    card.innerHTML = `
+      <div class="illa-q" onclick="toggleIlla(this)">
+        <span class="illa-num">${i + 1}</span>
+        <span>${item.q}</span>
+        <span class="illa-arrow">▼</span>
+      </div>
+      <div class="illa-ans">${item.a}</div>
+    `;
+    cont.appendChild(card);
+  });
+}
+
+function toggleIlla(el) {
+  el.parentElement.classList.toggle('open');
+}
+
+function toggleAllIlla(open) {
+  document.querySelectorAll('.illa-card').forEach(c => {
+    if (open) c.classList.add('open'); else c.classList.remove('open');
+  });
+}
+
+// =============== INIT ===============
+window.onload = () => {
+  initQuiz();
+  buildFillTables();
+  buildIlla();
+};
+// لما تفتح سكشن جديد، نادِ الدالة دي
+
+// أول ما أي زرار "عرض" يتداس عليه
+document.querySelectorAll('.view-btn').forEach(button => {
+    button.addEventListener('click', function() {
+        // بنضيف حالة في التاريخ يدوياً أول ما يفتح سكشن
+        history.pushState({ page: 'section' }, "Section", "");
+    });
+});
+
+// ده اللي بيراقب زرار الرجوع بتاع الموبايل
+window.onpopstate = function(event) {
+    // لو المستخدم رجع، هنقفل أي سكشن مفتوح ونرجع للجدول
+    const sections = document.querySelectorAll('.section');
+    sections.forEach(sec => sec.classList.remove('active'));
+    
+    // تأكد إن سكشن الجدول الرئيسي هو اللي يظهر
+    document.getElementById('table-section').classList.add('active');
+    
+    // لو عندك overlay (طبقة سوداء) بتقفلها برضه هنا
+    if(document.querySelector('.overlay')) {
+        document.querySelector('.overlay').style.display = 'none';
+    }
+};
+
+
+// لما المستخدم يدوس زرار الرجوع بتاع الموبايل
+window.onpopstate = function(event) {
+    // نرجعه للجدول الرئيسي بدل ما يخرج برا
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById('table-section').classList.add('active'); 
+};
+
+</script>
+</body>
+</html>
